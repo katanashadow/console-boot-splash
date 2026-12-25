@@ -151,6 +151,13 @@ let PluginEntryPointMain = function () {
             { id: 'xbox360',  brand: 'Xbox',        name: 'Xbox 360',             short: 'X360',     year: '2005', bg: '#D1D0D3', durSec: 8.1,  light: true  },
             { id: 'xboxone',  brand: 'Xbox',        name: 'Xbox One',             short: 'XOne',     year: '2013', bg: '#02721B', durSec: 5.8,  light: false },
             { id: 'xboxsx',   brand: 'Xbox',        name: 'Xbox Series X|S',      short: 'XSX',      year: '2020', bg: '#000000', durSec: 9.6,  light: false },
+            // Windows
+            { id: 'win95',    brand: 'Windows',     name: 'Windows 95',           short: 'Win95',    year: '1995', bg: '#000000', durSec: 5.2,  light: false },
+            { id: 'win98',    brand: 'Windows',     name: 'Windows 98',           short: 'Win98',    year: '1998', bg: '#000000', durSec: 6.8,  light: false },
+            { id: 'win2000',  brand: 'Windows',     name: 'Windows 2000',         short: 'Win2000',  year: '2000', bg: '#FFFFFF', durSec: 5.3,  light: true  },
+            { id: 'winxp',    brand: 'Windows',     name: 'Windows XP',           short: 'WinXP',    year: '2001', bg: '#000000', durSec: 4.9,  light: false },
+            { id: 'winvista', brand: 'Windows',     name: 'Windows Vista',        short: 'Vista',    year: '2007', bg: '#000000', durSec: 5.0,  light: false },
+            { id: 'win7',     brand: 'Windows',     name: 'Windows 7',            short: 'Win7',     year: '2009', bg: '#000000', durSec: 6.8,  light: false },
         ];
 
         const CONSOLE_MAP = Object.fromEntries(CONSOLES.map((c) => [c.id, c]));
@@ -166,23 +173,29 @@ let PluginEntryPointMain = function () {
             sizeMode: 'fullscreen', // 'fullscreen' | 'window'
             skipOnInput: true,
             enabledIds: CONSOLES.map((c) => c.id),
+            knownIds: CONSOLES.map((c) => c.id),
         };
 
         function loadSettings() {
+            const allIds = CONSOLES.map((c) => c.id);
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return { ...DEFAULT_SETTINGS, enabledIds: [...DEFAULT_SETTINGS.enabledIds] };
+                if (!raw) return { ...DEFAULT_SETTINGS, enabledIds: [...allIds], knownIds: [...allIds] };
                 const parsed = JSON.parse(raw);
                 const validIds = Array.isArray(parsed.enabledIds)
                     ? parsed.enabledIds.filter((id) => Boolean(CONSOLE_MAP[id]))
-                    : [...DEFAULT_SETTINGS.enabledIds];
+                    : [...allIds];
+                const prevKnown = Array.isArray(parsed.knownIds) ? parsed.knownIds : [];
+                const newlyAdded = allIds.filter((id) => !prevKnown.includes(id));
+                const mergedEnabled = Array.from(new Set([...(validIds.length ? validIds : allIds), ...newlyAdded]));
                 return {
                     ...DEFAULT_SETTINGS,
                     ...parsed,
-                    enabledIds: validIds.length ? validIds : [...DEFAULT_SETTINGS.enabledIds],
+                    enabledIds: mergedEnabled,
+                    knownIds: [...allIds],
                 };
             } catch {
-                return { ...DEFAULT_SETTINGS, enabledIds: [...DEFAULT_SETTINGS.enabledIds] };
+                return { ...DEFAULT_SETTINGS, enabledIds: [...allIds], knownIds: [...allIds] };
             }
         }
 
@@ -935,7 +948,7 @@ let PluginEntryPointMain = function () {
                 update({ enabledIds: nextIds });
             };
 
-            const brands = ['PlayStation', 'Nintendo', 'Xbox'];
+            const brands = ['PlayStation', 'Nintendo', 'Xbox', 'Windows'];
 
             return React.createElement(
                 'div',
@@ -1153,7 +1166,7 @@ let PluginEntryPointMain = function () {
         }
 
         const plugin = client.definePlugin(() => {
-            console.log('[ConsoleBootSplash] plugin loaded (v2.3.0 FHD HardwareAudio)');
+            console.log('[ConsoleBootSplash] plugin loaded (v2.4.0 FHD Console+Windows)');
 
             const pm = window.g_PopupManager;
             const existing = pm?.GetExistingPopup?.('SP Desktop_uid0')

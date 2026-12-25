@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
   "name": "console-boot-splash",
   "common_name": "Console Boot Splash",
-  "description": "Replaces Steam startup loading with classic PlayStation, Nintendo, and Xbox boot screens & authentic startup sounds (randomly chosen each launch).",
+  "description": "Replaces Steam startup loading with classic PlayStation, Nintendo, Xbox, and Windows boot screens & real hardware/fan startup sounds (randomly chosen each launch).",
   "author": "katanashadow",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "useBackend": true,
   "backendType": "lua"
 }
