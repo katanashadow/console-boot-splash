@@ -8,10 +8,13 @@ Replace cold **Steam** startup loading with authentic console & classic Windows 
 
 ## المميزات | Features
 
-- **25 جهازًا ونظامًا أصليًا (HD/FHD + 60fps):**
+- **36 جهازًا ونظامًا أصليًا (HD/FHD + 60fps):**
   - **PlayStation:** PS1, PS2, PS3, PS4 (*Welcome Back to PlayStation*), PS5, PSP
   - **Nintendo:** Game Boy, Game Boy Advance, GameCube, Nintendo DS, Wii, 3DS, Wii U, Switch, Switch 2
   - **Xbox:** Xbox (Original), Xbox 360, Xbox One, Xbox Series X|S
+  - **SEGA:** Mega Drive / Genesis, SEGA CD, SEGA Saturn, Dreamcast
+  - **Atari:** Atari VCS, Atari 7800, Atari Jaguar
+  - **Phones & Classic:** Nokia (*Connecting People*), Motorola (*Hello Moto*), Sony Ericsson, SNK Neo Geo
   - **Windows:** Windows 95, Windows 98, Windows 2000, Windows XP, Windows Vista, Windows 7
 - **صوت الجهاز والمروحة الحقيقي بعد المقدمة:** بعد انتهاء مقطع المقدمة، تتحول الشاشة إلى الأسود (`#000000`) ويشتغل صوت التشغيل الفعلي لنفس الجهاز (صفارة التشغيل / قراءة القرص / دوران المروحة أو طقة المفصلة والكارتريدج للأجهزة المحمولة) قبل فتح ستيم.
 - **خفيف جدًا على الجهاز:** يحمّل ملفات الجهاز المختار فقط في الجلسة ويفرّغ الذاكرة فور الانتهاء دون أي عمليات تعمل بالخلفية.
@@ -22,7 +25,7 @@ Replace cold **Steam** startup loading with authentic console & classic Windows 
 ## التثبيت | Installation
 
 1. تأكد من تثبيت **[Steam Millennium](https://steambrew.app/)** على جهازك.
-2. حمّل ملف الإصدار `console-boot-splash-v2.4.0.zip` (أو حمّل مجلد المستودع).
+2. حمّل ملف الإصدار `console-boot-splash-v2.5.0.zip` (أو حمّل مجلد المستودع).
 3. فك الضغط وضع مجلد `console-boot-splash` داخل مجلد الإضافات في Steam:
    ```text
    C:\Program Files (x86)\Steam\millennium\plugins\console-boot-splash

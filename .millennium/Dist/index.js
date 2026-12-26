@@ -158,6 +158,21 @@ let PluginEntryPointMain = function () {
             { id: 'winxp',    brand: 'Windows',     name: 'Windows XP',           short: 'WinXP',    year: '2001', bg: '#000000', durSec: 4.9,  light: false },
             { id: 'winvista', brand: 'Windows',     name: 'Windows Vista',        short: 'Vista',    year: '2007', bg: '#000000', durSec: 5.0,  light: false },
             { id: 'win7',     brand: 'Windows',     name: 'Windows 7',            short: 'Win7',     year: '2009', bg: '#000000', durSec: 6.8,  light: false },
+            // SEGA
+            { id: 'megadrive',   brand: 'SEGA',     name: 'SEGA Mega Drive',      short: 'Genesis',  year: '1988', bg: '#000000', durSec: 3.6,  light: false },
+            { id: 'segacd',      brand: 'SEGA',     name: 'SEGA CD / Mega-CD',    short: 'Sega CD',  year: '1991', bg: '#000000', durSec: 7.7,  light: false },
+            { id: 'saturn',      brand: 'SEGA',     name: 'SEGA Saturn',          short: 'Saturn',   year: '1994', bg: '#000000', durSec: 9.8,  light: false },
+            { id: 'dreamcast',   brand: 'SEGA',     name: 'SEGA Dreamcast',       short: 'Dreamcast',year: '1998', bg: '#FFFFFF', durSec: 8.5,  light: true  },
+            // Atari
+            { id: 'atarivcs',    brand: 'Atari',    name: 'Atari VCS',            short: 'Atari VCS',year: '1977', bg: '#000000', durSec: 10.0, light: false },
+            { id: 'atari7800',   brand: 'Atari',    name: 'Atari 7800',           short: 'Atari 7800',year:'1986', bg: '#000000', durSec: 3.9,  light: false },
+            { id: 'atarijaguar', brand: 'Atari',    name: 'Atari Jaguar',         short: 'Jaguar',   year: '1993', bg: '#000000', durSec: 13.8, light: false },
+            // Classic Phones
+            { id: 'nokia',       brand: 'Phones',   name: 'Nokia (Classic)',      short: 'Nokia',    year: '1998', bg: '#FFFFFF', durSec: 4.1,  light: true  },
+            { id: 'motorola',    brand: 'Phones',   name: 'Motorola (Hello Moto)',short: 'Motorola', year: '2004', bg: '#000000', durSec: 7.5,  light: false },
+            { id: 'sonyericsson',brand: 'Phones',   name: 'Sony Ericsson',        short: 'SEricsson',year: '2004', bg: '#000000', durSec: 4.1,  light: false },
+            // Arcade / Classic
+            { id: 'neogeo',      brand: 'Classic',  name: 'SNK Neo Geo',          short: 'Neo Geo',  year: '1990', bg: '#000000', durSec: 7.6,  light: false },
         ];
 
         const CONSOLE_MAP = Object.fromEntries(CONSOLES.map((c) => [c.id, c]));
@@ -948,7 +963,7 @@ let PluginEntryPointMain = function () {
                 update({ enabledIds: nextIds });
             };
 
-            const brands = ['PlayStation', 'Nintendo', 'Xbox', 'Windows'];
+            const brands = ['PlayStation', 'Nintendo', 'Xbox', 'SEGA', 'Atari', 'Phones', 'Classic', 'Windows'];
 
             return React.createElement(
                 'div',
@@ -1166,7 +1181,7 @@ let PluginEntryPointMain = function () {
         }
 
         const plugin = client.definePlugin(() => {
-            console.log('[ConsoleBootSplash] plugin loaded (v2.4.0 FHD Console+Windows)');
+            console.log('[ConsoleBootSplash] plugin loaded (v2.5.0 FHD Multi-Platform)');
 
             const pm = window.g_PopupManager;
             const existing = pm?.GetExistingPopup?.('SP Desktop_uid0')
